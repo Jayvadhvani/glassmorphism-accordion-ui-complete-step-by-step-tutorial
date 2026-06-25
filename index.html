@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+  <meta charset="UTF-8">
+  <title>Glassmorphism Accordion UI - Complete Step-by-Step Tutorial</title>
+  <style>
+    body { background: linear-gradient(45deg, #FF9A9E, #FECFEF); min-height: 100vh; margin: 0; font-family: sans-serif; display: flex; align-items: center; justify-content: center; }
+    .bg-circle { position: absolute; width: 300px; height: 300px; background: #38bdf8; border-radius: 50%; filter: blur(50px); z-index: -1; top: 10%; right: 20%;}
+    .wrapper { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 15px; }
+    details { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 12px; box-shadow: 0 4px 30px rgba(0,0,0,0.1); color: #333;}
+    summary { padding: 20px; font-weight: bold; font-size: 1.1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between;}
+    summary::-webkit-details-marker { display: none; }
+    .content { padding: 0 20px 20px 20px; line-height: 1.5;}
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Glassmorphism Accordion UI - Complete Step-by-Step Tutorial">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/css-glass-accordion.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Glassmorphism Accordion UI - Complete Step-by-Step Tutorial">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/css-glass-accordion.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Glassmorphism Accordion UI - Complete Step-by-Step Tutorial" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Glassmorphism Accordion UI - Complete Step-by-Step Tutorial</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/css-glass-accordion" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="css-glass-accordion.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+  <div class="bg-circle"></div>
+  <div class="wrapper">
+    <details open="">
+      <summary>Glassmorphism Design UI</summary>
+      <div class="content">The translucent white background combined with the CSS blur filter creates a stunning frosted glass look.</div>
+    </details>
+    <details>
+      <summary>Backdrop Filter</summary>
+      <div class="content">The CSS property backdrop-filter is responsible for blurring the vibrant circles existing behind the element in the DOM stack.</div>
+    </details>
+    <details>
+      <summary>Premium Feel</summary>
+      <div class="content">This setup gives an ultra-premium, modern aesthetic popular in macOS and iOS designs.</div>
+    </details>
+  </div>
+
+
+</body></html>
